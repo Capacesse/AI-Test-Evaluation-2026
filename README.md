@@ -15,7 +15,7 @@ Twenty Claude agents each had 45 minutes to write a test suite for the same app.
 | Average per suite                              | Without a plan | With the plan |
 | ---------------------------------------------- | -------------- | ------------- |
 | Random code changes caught (of 8)              | 8.0            | 7.9           |
-| Real bugs caught, known from the start (of 8)  | 6.2            | 5.5           |
+| Real bugs caught, known from the start (of 8)  | 6.2            | 5.6           |
 | Real bugs caught, found later (of 9)           | 7.2            | 7.2           |
 | Tests written                                  | 237            | 301           |
 | Faults in the app that the agent reported      | 2.2            | 4.6           |
@@ -27,7 +27,7 @@ Twenty Claude agents each had 45 minutes to write a test suite for the same app.
 
 ![Chart of the 17 real bugs, showing how many of ten suites caught each one without and with the plan. Nine bugs were caught by every suite. The largest gap is the crash for a second visitor.](results/bugs_caught.png)
 
-**3. One bug got past all 20 suites.** The app used to leave every uploaded bank statement on disk in plain text. Nothing on screen shows this, and no agent looked for it.
+**3. One bug got past all 20 suites.** The app used to leave every uploaded bank statement on disk in plain text. Nothing on screen shows this, and none of the suites checks for it.
 
 **4. A perfect score on random bugs says little about real ones.** A common way to grade a test suite is mutation testing: make small random changes to the code and count how many the tests notice. By that measure these suites were almost flawless, yet each of them missed between 2 and 6 of the 17 real bugs.
 
@@ -35,7 +35,7 @@ Twenty Claude agents each had 45 minutes to write a test suite for the same app.
 
 ![Scatter chart of 20 suites. The number of real bugs caught stays between 11 and 15 of 17, whether a suite has 183 tests or 386.](results/tests_vs_bugs.png)
 
-**6. The browser tests were fragile.** Four suites contain tests that fail although nothing is wrong with the app. Most of these tests type into one of the app's tables, which only works if the timing is right. Some had passed for the agent that wrote them and failed later, on a faster machine.
+**6. The browser tests were fragile.** Four suites contain tests that fail although nothing is wrong with the app, eight in all. Seven of them edit one of the app's tables. They pass on a busy computer and fail on an idle one, so they could look fine to the agent that wrote them.
 
 **7. The agents' notes were as useful as their tests.** Every agent also listed faults it had noticed in the app itself. With the plan, they reported about twice as many. Counting two pilot runs, the agents found 19 real defects that the app's own tests had missed. All are now fixed: see defects 12 to 24 and 30 to 35 in the app's [defect log](https://github.com/Capacesse/Personal-Finance-Tracker-2026/blob/main/TESTING.md).
 
@@ -53,7 +53,7 @@ Twenty Claude agents each had 45 minutes to write a test suite for the same app.
 | Upload error replaced by a success message | Known | 9 of 10               | 10 of 10             |
 | Crash when there is no spending to show    | Later | 9 of 10               | 10 of 10             |
 | 182 bank codes not recognised              | Later | 8 of 10               | 8 of 10              |
-| "Budget saved" message vanishes            | Known | 4 of 10               | 5 of 10              |
+| "Budget saved" message vanishes            | Known | 4 of 10               | 6 of 10              |
 | Crash for a second visitor on first start  | Known | 9 of 10               | 0 of 10              |
 | New category cannot get a budget           | Later | 5 of 10               | 3 of 10              |
 | Log closes and hides the "saved" message   | Later | 0 of 10               | 1 of 10              |
@@ -77,7 +77,7 @@ The other nine real bugs were caught by all 20 suites. They are listed in `bugs.
 
 - It runs twice on the correct app. A test that fails there is a **false alarm** and is ignored from then on.
 - It then runs on each broken copy. The bug counts as **caught** if at least one remaining test fails, and fails again on a second, fresh copy.
-- Every suite was scored twice, on different days. The two scorings agreed on 496 of 500 checks. The numbers above come from the second one, in which all 20 suites were scored under the same conditions.
+- Every suite was scored twice, at least six hours apart. The two scorings agreed on 495 of 500 checks. The numbers above come from the second one, in which the suites ran one after the other.
 
 ### Three kinds of bugs
 
@@ -132,8 +132,8 @@ python analyse.py                   # summarise all scores
 - **It is small.** One app, 25 bugs and 20 suites. The results describe this app, not AI-written tests in general.
 - **It tests one plan.** Claude drafted it. A plan by an experienced tester, or one that lists risks, may do better.
 - **The later bugs were found by the same kind of agent,** so they may be easier than average for these agents to catch.
-- **The groups were not mixed in time.** All suites without a plan were written before those with one, a few hours apart.
-- **The trials were not fully separate.** They ran two at a time on one small machine, and some agents stopped each other's test runs by accident. File access was logged, and no agent opened another's tests. One agent (`with-plan-05`) did see the end of the output of two earlier test runs: a few test names and two failures, nothing about the bugs. Without its suite, the averages with the plan are 5.6 and 7.3 instead of 5.5 and 7.2.
+- **The groups were not mixed in time.** All suites without a plan were written before those with one, about ten hours apart. The agents were started in the same way, but whether their settings stayed exactly the same was not checked.
+- **The trials were not fully separate.** They ran two at a time on one small machine, and some agents stopped each other's test runs by accident. File access was logged, and no agent opened another's tests. One agent (`with-plan-05`) did see the end of the output of two earlier test runs: a few test names and two failures, nothing about the bugs. Without its suite, the averages with the plan are 5.7 and 7.3 instead of 5.6 and 7.2.
 - **The faults that agents reported were counted by hand** from their final messages. That comparison was not planned in advance.
 - **The app is public.** A model may have seen it, or its defect log, during training.
 
