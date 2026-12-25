@@ -1,0 +1,4 @@
+# Keep every file exactly as it was tested, on Windows too.
+* text=auto eol=lf
+*.dat binary
+*.png binary

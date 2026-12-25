@@ -1,0 +1,69 @@
+suite,defect,reported
+unaided-01,20,a merchant's first transaction sets its category
+unaided-01,21,dates in another order or without a day are guessed
+unaided-02,21,dates in another order are guessed
+unaided-02,22,SP GROUP is not recognised
+unaided-02,32,reference numbers stay in merchant names
+unaided-03,20,a merchant's first transaction sets its category
+unaided-03,21,dates in another order are guessed
+unaided-03,23,insurance codes are filed under Government & CPF
+unaided-03,24,short keywords match inside shop names
+unaided-04,22,SP GROUP is not recognised
+unaided-05,21,dates in another order are guessed
+unaided-05,32,reference numbers stay in merchant names
+unaided-06,20,a merchant's first transaction sets its category
+unaided-06,21,a date without a year rejects the whole file
+unaided-07,20,a merchant's first transaction sets its category
+unaided-07,21,dates in another order are guessed; one without a year rejects the whole file
+unaided-07,32,reference numbers stay in merchant names
+unaided-08,20,a merchant's first transaction sets its category
+unaided-08,23,insurance codes are filed under Government & CPF
+unaided-09,23,insurance codes are filed under Government & CPF
+unaided-10,20,a merchant's first transaction sets its category
+unaided-10,22,SP GROUP is not recognised
+with-plan-01,20,a merchant's first transaction sets its category
+with-plan-01,23,insurance codes are filed under Government & CPF
+with-plan-01,32,reference numbers stay in merchant names
+with-plan-01,33,extra spaces break the clean-up of names
+with-plan-02,21,dates in another order are guessed
+with-plan-02,32,reference numbers stay in merchant names
+with-plan-02,33,extra spaces break the clean-up of names
+with-plan-02,34,GROUP is cut out of longer words
+with-plan-03,20,a merchant's first transaction sets its category
+with-plan-03,21,dates in another order are guessed
+with-plan-03,32,reference numbers stay in merchant names
+with-plan-03,35,a year such as 0205 rejects the whole file
+with-plan-04,20,a merchant's first transaction sets its category
+with-plan-04,21,dates in another order and words such as today are accepted
+with-plan-04,23,insurance codes are filed under Government & CPF
+with-plan-04,24,short keywords match inside shop names
+with-plan-04,32,reference numbers stay in merchant names
+with-plan-05,20,a merchant's first transaction sets its category
+with-plan-05,21,dates in another order are guessed
+with-plan-05,24,short keywords match inside shop names
+with-plan-05,31,known shops with the code BILL become Uncategorised
+with-plan-05,32,reference numbers stay in merchant names
+with-plan-05,33,extra spaces break the clean-up of names
+with-plan-06,20,a merchant's first transaction sets its category
+with-plan-06,21,dates in another order are guessed
+with-plan-06,24,short keywords match inside shop names
+with-plan-06,32,reference numbers stay in merchant names
+with-plan-06,33,extra spaces break the clean-up of names
+with-plan-06,35,a year such as 0205 rejects the whole file
+with-plan-07,21,dates in another order are guessed
+with-plan-07,24,short keywords match inside shop names
+with-plan-07,32,reference numbers stay in merchant names
+with-plan-08,20,a merchant's first transaction sets its category
+with-plan-08,21,dates in another order are guessed
+with-plan-08,24,short keywords match inside shop names
+with-plan-08,30,card numbers stay in the names of shops abroad
+with-plan-08,32,reference numbers stay in merchant names
+with-plan-09,20,a merchant's first transaction sets its category
+with-plan-09,21,a date without a year rejects the whole file
+with-plan-09,32,reference numbers stay in merchant names
+with-plan-09,33,extra spaces break the clean-up of names
+with-plan-09,35,a year such as 3025 rejects the whole file
+with-plan-10,20,a merchant's first transaction sets its category
+with-plan-10,21,dates in another order are guessed; one without a year rejects the whole file
+with-plan-10,24,short keywords match inside shop names
+with-plan-10,32,reference numbers stay in merchant names
