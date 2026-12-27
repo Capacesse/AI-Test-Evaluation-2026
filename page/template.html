@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you rely on AI-written tests?</title>
+<meta name="description" content="34 AI agents wrote tests for the same app. Then 17 real bugs were put back into it. See which ones the tests catch.">
+<style>
+@font-face { font-family: Alegreya; font-weight: 400 900; src: url(data:font/woff2;base64,{{font}}) format("woff2"); }
+@font-face { font-family: Alegreya; font-weight: 400 900; font-style: italic; src: url(data:font/woff2;base64,{{font_italic}}) format("woff2"); }
+:root {
+  --wall: #14352f; --wall-light: #1f4a42; --text: #eef3ea; --soft: #b5cbc0; --brass: #e6b656;
+  --board: #f3f4ee; --ink: #22201f; --grey: #66655f; --gone: #a4242d;
+  --a: #1f63d6; --b: #b8480b; --c: #a02a86;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--text); font: 400 20px/1.5 Alegreya, Georgia, serif; font-variant-numeric: lining-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+a { color: inherit; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+h1 { margin: 0; font-size: clamp(2.7rem, 6.6vw, 4.7rem); font-weight: 800; line-height: .98; letter-spacing: -.015em; }
+h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+p { margin: 0 0 14px; max-width: 64ch; }
+header { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 20px 56px; padding: 48px 0 34px; }
+header p { margin: 0; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 18px 34px; margin-bottom: 20px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: 6px; padding: 0; color: var(--soft); font-size: 1rem; }
+.options { display: flex; border: 2px solid var(--soft); border-radius: 6px; overflow: hidden; }
+.options label { position: relative; cursor: pointer; }
+.options input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.options span { display: block; padding: 7px 15px; font-weight: 600; line-height: 1.3; }
+.options label + label { border-left: 2px solid var(--soft); }
+.options input:checked + span { background: var(--text); color: var(--wall); }
+.options input:focus-visible + span { outline: 3px solid var(--brass); outline-offset: -5px; }
+button { padding: 9px 20px; border: 0; border-radius: 6px; background: var(--brass); color: #231a06; font: 700 1rem/1.3 Alegreya, Georgia, serif; cursor: pointer; }
+button:hover { background: #f1c877; }
+
+.box { padding: clamp(10px, 1.8vw, 22px); background: linear-gradient(135deg, #6d4327, #4a2a17 55%, #5d3820); border-radius: 5px; box-shadow: 0 24px 50px rgb(0 0 0 / .42), inset 0 0 0 2px #7f5231; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; margin: 0; padding: clamp(10px, 1.8vw, 22px); list-style: none; background: var(--board); color: var(--ink); box-shadow: inset 0 5px 16px rgb(0 0 0 / .38); }
+.board li { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.place { position: relative; width: 100%; max-width: 150px; aspect-ratio: 1; }
+.place svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.insect { transition: opacity .35s, transform .35s; filter: drop-shadow(2px 6px 3px rgb(0 0 0 / .28)); }
+.missed .insect { opacity: .07; filter: brightness(0); transform: scale(.92); }
+.pin { position: absolute; left: 50%; top: 39%; width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #d9a93c 30%, #8a6112); box-shadow: 2px 4px 3px rgb(0 0 0 / .35); }
+.whole { white-space: nowrap; }
+.label { flex: 1; width: 100%; max-width: 158px; min-height: 74px; padding: 5px 8px 6px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); font-size: .92rem; line-height: 1.18; text-align: center; }
+.label small { display: block; margin-top: 3px; color: var(--grey); font-size: .84rem; }
+.missed .label { color: var(--grey); background: #fbfbf8; }
+.missed .label small { color: var(--gone); font-style: italic; }
+.who { display: inline-block; width: 1.35em; border-radius: 50%; background: var(--a); color: #fff; font-style: normal; font-weight: 700; line-height: 1.35; }
+.who.B { background: var(--b); } .who.C { background: var(--c); }
+.board .score { justify-content: center; text-align: center; font-size: 1.05rem; line-height: 1.25; }
+.score b { display: block; font-size: clamp(3.4rem, 9vw, 6.4rem); font-weight: 900; line-height: .8; letter-spacing: -.03em; }
+#result { margin: 0 0 20px; max-width: none; }
+
+section { padding: 62px 0 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; max-width: 860px; margin: 22px 0 20px; }
+th, td { padding: 10px 22px 10px 0; border-top: 1px solid #3a635a; text-align: left; font-weight: 400; vertical-align: middle; }
+thead th { border: 0; padding-bottom: 4px; color: var(--soft); }
+tbody th { width: 23%; min-width: 120px; }
+.bar { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.bar i { display: block; height: 16px; width: calc(var(--v) * 2.1vw); max-width: calc(var(--v) * 30px); background: var(--brass); }
+footer { margin-top: 62px; padding: 26px 0 60px; border-top: 1px solid #3a635a; color: var(--soft); }
+footer a { color: var(--text); }
+
+@media (max-width: 900px) { header { grid-template-columns: 1fr; } .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } .label { min-height: 78px; } }
+@media (max-width: 480px) { body { font-size: 18px; } header { padding-top: 32px; } .label { padding: 4px 4px 5px; font-size: .86rem; } .options span { padding: 7px 10px; } th, td { padding-right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .insect { transition: none; } }
+</style>
+</head>
+<body>
+{{insects}}
+<div class="wrap">
+  <header>
+    <h1>Can you rely on <span class="whole">AI-written</span> tests?</h1>
+    <p>34 AI agents each had 45 minutes to write tests for the same app. Then 17 bugs that the app really used to have were put back into it, one at a time. This box shows which of them the tests caught.</p>
+  </header>
+
+  <main>
+    <form class="controls" id="controls">
+      <fieldset><legend>What do the agents get?</legend>
+        <div class="options">
+          <label><input type="radio" name="help" value="unaided" checked><span>No help</span></label>
+          <label><input type="radio" name="help" value="with-plan"><span>A test plan</span></label>
+          <label><input type="radio" name="help" value="with-checklist"><span>A checklist</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>How many agents?</legend>
+        <div class="options">
+          <label><input type="radio" name="number" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="number" value="2"><span>2</span></label>
+          <label><input type="radio" name="number" value="3"><span>3</span></label>
+        </div>
+      </fieldset>
+      <button>Send others</button>
+    </form>
+
+    <p id="result" aria-live="polite"></p>
+    <div class="box"><ol class="board" id="board"></ol></div>
+
+    <section>
+      <h2>Two agents see more than one</h2>
+      <p>Every agent misses something, but not always the same thing. Without help, one suite caught {{one}} of the 17 bugs on average, and two together {{two}}. A test plan or a checklist made no such difference: one suite caught {{plan}} with the plan and {{checklist}} with the checklist.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Bugs that got away, on average">
+        <table>
+          <thead><tr><th scope="col">Bugs that got away, on average</th><th scope="col">One agent</th><th scope="col">Two</th><th scope="col">Three</th></tr></thead>
+          <tbody>{{rows}}</tbody>
+        </table>
+      </div>
+      <p>This was worked out after the experiment, from the same results. Each number is the average over all possible pairs or groups of three.</p>
+    </section>
+
+    <section>
+      <h2>One pin stays empty</h2>
+      <p>The app used to leave every uploaded bank statement on the disk, in plain text. Nothing on the screen shows that, and none of the 34 suites looks for it. A good score doesn’t tell you what nobody has thought of.</p>
+    </section>
+
+    <section>
+      <h2>What the checklist did change</h2>
+      <p>All ten agents with the checklist also tested a failing database and the screen of a phone. Of the other 24, one tested a failing database and none a phone. They also reported more faults in the app itself: {{found_with}} on average, against {{found_without}} without it. The box can’t show this, because none of the 17 bugs is of that kind.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>One app and 34 suites: the numbers describe this experiment, not AI-written tests in general. How it was done, its limits and every suite are <a href="https://github.com/Capacesse/AI-Test-Evaluation-2026">on GitHub</a>.</p>
+    <p>An experiment by Julius Ng with Claude. The app is his <a href="https://julius-finance-tracker.streamlit.app/">Personal Finance Tracker</a>.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = {{data}};
+const LETTERS = ["A", "B", "C"], NUMBERS = ["", "One agent", "Two agents", "Three agents"];
+const controls = document.getElementById("controls"), board = document.getElementById("board");
+const chosen = (name) => controls.elements[name].value;
+
+/** That many different suites, drawn at random. */
+function draw(suites, number) {
+  const rest = [...suites];
+  return Array.from({ length: number }, () => rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+}
+
+/** Who of the team caught this bug? */
+const catchers = (team, bug) => LETTERS.filter((_, i) => team[i] && !team[i].missed.includes(bug));
+
+// The box is filled once. Later, only the changes are made, so that the insects can fade in and out.
+board.innerHTML = DATA.bugs.map((bug) => `<li id="bug-${bug.id}">
+  <div class="place">${bug.caught ? `<svg class="insect" viewBox="0 0 120 120" aria-hidden="true"><use href="#${bug.id}"/></svg>` : ""}<span class="pin"></span></div>
+  <div class="label">${bug.name}<small></small></div></li>`).join("") + `<li class="score"><div><b></b><br>of 17 caught</div></li>`;
+
+function show(team) {
+  let caught = 0;
+  for (const bug of DATA.bugs) {
+    const who = catchers(team, bug.id), item = document.getElementById(`bug-${bug.id}`);
+    caught += who.length > 0;
+    item.className = who.length ? "" : "missed";
+    item.querySelector("small").innerHTML = !who.length ? (bug.caught ? "got away" : "always gets away")
+      : team.length > 1 ? who.map((w) => `<span class="who ${w}">${w}</span>`).join(" ") : `caught by <span class="whole">${bug.caught} of 34</span>`;
+  }
+  board.querySelector(".score b").textContent = caught;
+  const alone = team.map((suite) => 17 - suite.missed.length);
+  const average = DATA.averages[chosen("help")][team.length - 1].toFixed(1);
+  document.getElementById("result").textContent = team.length === 1
+    ? `This agent wrote ${team[0].tests} tests and caught ${caught} of the 17 bugs. The average for such an agent is ${average}.`
+    : `${NUMBERS[team.length]} caught ${caught} bugs together. Alone, they caught ${alone.map((n, i) => `${n} (${LETTERS[i]})`).join(", ").replace(/, ([^,]*)$/, " and $1")}. The average for such a team is ${average}.`;
+}
+
+const send = () => show(draw(DATA.suites[chosen("help")], Number(chosen("number"))));
+controls.addEventListener("change", send);
+controls.addEventListener("submit", (event) => { event.preventDefault(); send(); });
+send();
+</script>
+</body>
+</html>

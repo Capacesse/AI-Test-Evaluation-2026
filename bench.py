@@ -6,6 +6,7 @@ Measures how many bugs a test suite would catch.
     python bench.py check               prove that every broken copy is really broken
     python bench.py new unaided         make a folder for Claude to write tests in
     python bench.py new with-plan       the same, with the test plan included
+    python bench.py new with-checklist  the same, with the risk checklist included
     python bench.py score unaided-01    score the tests written in that folder
 
 How a suite is scored
@@ -42,11 +43,12 @@ APP = ROOT / "app"
 WORKSPACE = ROOT / "workspace"
 RESULTS = ROOT / "results"
 TEST_PLAN = ROOT / "test_plan.md"
+RISK_CHECKLIST = ROOT / "risk_checklist.md"
 
 # Outside this project on purpose: Claude must not be able to see bugs.py.
 TRIALS = ROOT.parent / "ai-test-trials"
 
-CONDITIONS = ("unaided", "with-plan")
+CONDITIONS = ("unaided", "with-plan", "with-checklist")
 TIMEOUT_SECONDS = 30 * 60
 SKIP = shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.db", "*.pyc")
 
@@ -99,6 +101,7 @@ def run_suite(
     command = [
         sys.executable, "-m", "pytest", *(files or ["tests"]),
         "-q", "-p", "no:cacheprovider", f"--junitxml={report}",
+        f"--rootdir={folder}",  # a suite may bring its own pytest.ini
         *(["-k", name_has] if name_has else []), *(["-x"] if stop_at_first else []),
     ]
     try:
@@ -244,6 +247,9 @@ def make_workspace(dest: Path, condition: str) -> None:
         title, sections = plan.splitlines()[0], plan[plan.index("\n## "):]
         (dest / "TEST_PLAN.md").write_text(f"{title}\n{sections}", encoding="utf-8")
         task += (WORKSPACE / "TASK_WITH_PLAN.md").read_text(encoding="utf-8")
+    if condition == "with-checklist":
+        shutil.copy(RISK_CHECKLIST, dest / "RISK_CHECKLIST.md")
+        task += (WORKSPACE / "TASK_WITH_CHECKLIST.md").read_text(encoding="utf-8")
     (dest / "TASK.md").write_text(task, encoding="utf-8")
 
 
@@ -273,7 +279,9 @@ def command_new(condition: str) -> None:
     if condition == "with-plan" and "NOT REVIEWED YET" in TEST_PLAN.read_text(encoding="utf-8"):
         raise SystemExit("Review test_plan.md first, then delete its 'NOT REVIEWED YET' line.")
     TRIALS.mkdir(exist_ok=True)
-    taken = [int(p.name.rsplit("-", 1)[1]) for p in TRIALS.glob(f"{condition}-[0-9]*")]
+    # Go on after the published suites, so that scoring does not overwrite them.
+    names = [p.name for folder in (TRIALS, RESULTS / "suites") for p in folder.glob(f"{condition}-[0-9]*")]
+    taken = [int(name.rsplit("-", 1)[1]) for name in names]
     dest = TRIALS / f"{condition}-{max(taken, default=0) + 1:02d}"
     make_workspace(dest, condition)
     print(f"Created {dest}")

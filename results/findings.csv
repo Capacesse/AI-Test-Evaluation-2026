@@ -21,6 +21,177 @@ unaided-08,23,insurance codes are filed under Government & CPF
 unaided-09,23,insurance codes are filed under Government & CPF
 unaided-10,20,a merchant's first transaction sets its category
 unaided-10,22,SP GROUP is not recognised
+unaided-11,20,a merchant's first transaction sets its category
+unaided-11,21,dates in another order or incomplete dates are guessed
+unaided-11,22,SP GROUP is not recognised
+unaided-11,23,insurance codes are filed under Government & CPF
+unaided-11,24,short keywords match inside other words
+unaided-11,30,card numbers of purchases abroad stay in the name
+unaided-11,32,reference numbers stay in merchant names
+unaided-11,42,a budget row without a category can be added
+unaided-11,44,line numbers in a warning are too low after a line break in a description
+unaided-11,46,a negative net flow has an arrow that points up
+unaided-12,20,a merchant's first transaction sets its category
+unaided-12,21,dates in another order or incomplete dates are guessed
+unaided-12,23,insurance codes are filed under Government & CPF
+unaided-12,24,short keywords match inside other words
+unaided-12,32,reference numbers stay in merchant names
+unaided-12,36,etl.py --reset deletes the database before it reads the statement
+unaided-12,42,a budget row without a category can be added
+unaided-12,43,impossible amounts such as inf or a negative withdrawal are accepted
+unaided-12,44,line numbers in a warning are too low after a line break in a description
+unaided-13,20,a merchant's first transaction sets its category
+unaided-13,21,dates in another order or incomplete dates are guessed
+unaided-13,22,SP GROUP is not recognised
+unaided-13,23,insurance codes are filed under Government & CPF
+unaided-13,24,short keywords match inside other words
+unaided-13,32,reference numbers stay in merchant names
+unaided-13,35,an impossible year makes the app reject the whole file
+unaided-13,41,a category chosen for a person's transfers does not stay
+unaided-13,42,a budget row without a category can be added
+unaided-13,43,impossible amounts such as inf or a negative withdrawal are accepted
+unaided-13,44,line numbers in a warning are too low after a line break in a description
+unaided-14,20,a merchant's first transaction sets its category
+unaided-14,21,dates in another order or incomplete dates are guessed
+unaided-14,22,SP GROUP is not recognised
+unaided-14,23,insurance codes are filed under Government & CPF
+unaided-14,24,short keywords match inside other words
+unaided-14,32,reference numbers stay in merchant names
+unaided-14,42,a budget row without a category can be added
+unaided-14,44,line numbers in a warning are too low after a line break in a description
+unaided-14,46,a negative net flow has an arrow that points up
+unaided-14,51,bills paid to GrabTaxi count as transfers to a person
+with-checklist-01,20,a merchant's first transaction sets its category
+with-checklist-01,21,dates in another order or incomplete dates are guessed
+with-checklist-01,22,SP GROUP is not recognised
+with-checklist-01,24,short keywords match inside other words
+with-checklist-01,32,reference numbers stay in merchant names
+with-checklist-01,35,an impossible year makes the app reject the whole file
+with-checklist-01,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-01,39,a budget save that fails halfway erases all limits
+with-checklist-01,41,a category chosen for a person's transfers does not stay
+with-checklist-01,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-01,46,a negative net flow has an arrow that points up
+with-checklist-01,47,a technical error is shown instead of a reason
+with-checklist-01,48,"on a phone, the sidebar covers the page"
+with-checklist-02,20,a merchant's first transaction sets its category
+with-checklist-02,21,dates in another order or incomplete dates are guessed
+with-checklist-02,24,short keywords match inside other words
+with-checklist-02,32,reference numbers stay in merchant names
+with-checklist-02,35,an impossible year makes the app reject the whole file
+with-checklist-02,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-02,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-02,40,searching the log drops unsaved category changes
+with-checklist-02,42,a budget row without a category can be added
+with-checklist-02,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-02,44,line numbers in a warning are too low after a line break in a description
+with-checklist-02,46,a negative net flow has an arrow that points up
+with-checklist-02,47,a technical error is shown instead of a reason
+with-checklist-03,20,a merchant's first transaction sets its category
+with-checklist-03,21,dates in another order or incomplete dates are guessed
+with-checklist-03,32,reference numbers stay in merchant names
+with-checklist-03,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-03,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-03,39,a budget save that fails halfway erases all limits
+with-checklist-03,42,a budget row without a category can be added
+with-checklist-03,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-03,45,a database without transactions shows no upload box
+with-checklist-03,47,a technical error is shown instead of a reason
+with-checklist-03,48,"on a phone, the sidebar covers the page"
+with-checklist-04,20,a merchant's first transaction sets its category
+with-checklist-04,21,dates in another order or incomplete dates are guessed
+with-checklist-04,23,insurance codes are filed under Government & CPF
+with-checklist-04,24,short keywords match inside other words
+with-checklist-04,32,reference numbers stay in merchant names
+with-checklist-04,34,GROUP is cut out of longer words
+with-checklist-04,35,an impossible year makes the app reject the whole file
+with-checklist-04,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-04,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-04,40,searching the log drops unsaved category changes
+with-checklist-04,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-04,45,a database without transactions shows no upload box
+with-checklist-04,47,a technical error is shown instead of a reason
+with-checklist-04,50,a merchant name can end up blank
+with-checklist-05,20,a merchant's first transaction sets its category
+with-checklist-05,21,dates in another order or incomplete dates are guessed
+with-checklist-05,22,SP GROUP is not recognised
+with-checklist-05,23,insurance codes are filed under Government & CPF
+with-checklist-05,24,short keywords match inside other words
+with-checklist-05,32,reference numbers stay in merchant names
+with-checklist-05,34,GROUP is cut out of longer words
+with-checklist-05,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-05,40,searching the log drops unsaved category changes
+with-checklist-05,42,a budget row without a category can be added
+with-checklist-05,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-05,44,line numbers in a warning are too low after a line break in a description
+with-checklist-05,47,a technical error is shown instead of a reason
+with-checklist-06,20,a merchant's first transaction sets its category
+with-checklist-06,21,dates in another order or incomplete dates are guessed
+with-checklist-06,22,SP GROUP is not recognised
+with-checklist-06,24,short keywords match inside other words
+with-checklist-06,32,reference numbers stay in merchant names
+with-checklist-06,34,GROUP is cut out of longer words
+with-checklist-06,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-06,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-06,40,searching the log drops unsaved category changes
+with-checklist-06,42,a budget row without a category can be added
+with-checklist-06,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-06,45,a database without transactions shows no upload box
+with-checklist-06,47,a technical error is shown instead of a reason
+with-checklist-06,48,"on a phone, the sidebar covers the page"
+with-checklist-06,49,the table's buttons cover the export button
+with-checklist-06,50,a merchant name can end up blank
+with-checklist-07,20,a merchant's first transaction sets its category
+with-checklist-07,21,dates in another order or incomplete dates are guessed
+with-checklist-07,22,SP GROUP is not recognised
+with-checklist-07,23,insurance codes are filed under Government & CPF
+with-checklist-07,24,short keywords match inside other words
+with-checklist-07,32,reference numbers stay in merchant names
+with-checklist-07,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-07,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-07,39,a budget save that fails halfway erases all limits
+with-checklist-07,40,searching the log drops unsaved category changes
+with-checklist-07,41,a category chosen for a person's transfers does not stay
+with-checklist-07,42,a budget row without a category can be added
+with-checklist-07,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-07,47,a technical error is shown instead of a reason
+with-checklist-07,48,"on a phone, the sidebar covers the page"
+with-checklist-08,20,a merchant's first transaction sets its category
+with-checklist-08,21,dates in another order or incomplete dates are guessed
+with-checklist-08,22,SP GROUP is not recognised
+with-checklist-08,23,insurance codes are filed under Government & CPF
+with-checklist-08,32,reference numbers stay in merchant names
+with-checklist-08,35,an impossible year makes the app reject the whole file
+with-checklist-08,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-08,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-08,39,a budget save that fails halfway erases all limits
+with-checklist-08,42,a budget row without a category can be added
+with-checklist-08,47,a technical error is shown instead of a reason
+with-checklist-08,50,a merchant name can end up blank
+with-checklist-09,20,a merchant's first transaction sets its category
+with-checklist-09,21,dates in another order or incomplete dates are guessed
+with-checklist-09,24,short keywords match inside other words
+with-checklist-09,27,"with one month, the month axis reads 00:00:00 Jan 1, 2025"
+with-checklist-09,32,reference numbers stay in merchant names
+with-checklist-09,36,etl.py --reset deletes the database before it reads the statement
+with-checklist-09,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-09,40,searching the log drops unsaved category changes
+with-checklist-09,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-09,45,a database without transactions shows no upload box
+with-checklist-09,47,a technical error is shown instead of a reason
+with-checklist-10,20,a merchant's first transaction sets its category
+with-checklist-10,21,dates in another order or incomplete dates are guessed
+with-checklist-10,22,SP GROUP is not recognised
+with-checklist-10,24,short keywords match inside other words
+with-checklist-10,31,a code without a category hides a known shop
+with-checklist-10,32,reference numbers stay in merchant names
+with-checklist-10,38,"a budget typed while someone else saves is lost, and the page says it was saved"
+with-checklist-10,40,searching the log drops unsaved category changes
+with-checklist-10,43,impossible amounts such as inf or a negative withdrawal are accepted
+with-checklist-10,46,a negative net flow has an arrow that points up
+with-checklist-10,47,a technical error is shown instead of a reason
+with-checklist-10,48,"on a phone, the sidebar covers the page"
+with-checklist-10,50,a merchant name can end up blank
 with-plan-01,20,a merchant's first transaction sets its category
 with-plan-01,23,insurance codes are filed under Government & CPF
 with-plan-01,32,reference numbers stay in merchant names

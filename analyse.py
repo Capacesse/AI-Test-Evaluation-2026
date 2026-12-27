@@ -5,14 +5,15 @@ Turns the files in results/ into the numbers and the charts in the README.
 
     python analyse.py
 
-scores.csv        all 20 suites, scored under the same conditions
-scores_first.csv  an earlier scoring of the same suites, used to see how
+scores.csv        all 34 suites, scored under the same conditions
+scores_first.csv  an earlier scoring of the first 20 suites, used to see how
                   repeatable the scores are
 findings.csv      the faults each agent reported in the app
 
 Writes summary.md, bugs_caught.png and tests_vs_bugs.png to results/.
 """
 
+import math
 import random
 from pathlib import Path
 
@@ -24,8 +25,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parent / "results"
 GROUPS = {"Known": "K", "Later": "L", "Random": "H"}
-COLOURS = {"unaided": "#257de0", "with-plan": "#f47230"}
-LABELS = {"unaided": "Without a plan", "with-plan": "With the plan"}
+COLOURS = {"unaided": "#257de0", "with-plan": "#f47230", "with-checklist": "#00b894"}
+MARKERS = {"unaided": "o", "with-plan": "s", "with-checklist": "D"}
+LABELS = {"unaided": "No help", "with-plan": "Test plan", "with-checklist": "Risk checklist"}
+ROUND_TWO = ["unaided-11", "unaided-12", "unaided-13", "unaided-14"]  # and all with a checklist
 NAMES = {
     "K1": "2025-01-02 read as 1 February",
     "K2": "Upload error replaced by a success message",
@@ -88,14 +91,42 @@ def chance_of_difference(a: list[int], b: list[int], repeats: int = 20_000) -> f
     return (hits + 1) / (repeats + 1)
 
 
+def together(group: pd.DataFrame, size: int) -> float:
+    """
+    How many of the 17 real bugs do that many suites catch together?
+
+    The average over all possible teams from this group. A bug gets away from a
+    team if every suite in it misses the bug, so for each bug it is enough to
+    count the teams that can be made of the suites that miss it.
+    """
+    teams = math.comb(len(group), size)
+    return sum(1 - math.comb(int((group[bug] == 0).sum()), size) / teams for bug in NAMES)
+
+
+def gain_from_a_second(group: pd.DataFrame) -> tuple[float, float]:
+    """
+    How many more real bugs do two suites catch than one? Also returns the
+    margin: two standard errors, which covers the true value about 95% of the time.
+
+    The error comes from the jackknife: leave out one suite at a time, and see
+    how much the answer moves.
+    """
+    def gain(suites: pd.DataFrame) -> float:
+        return together(suites, 2) - together(suites, 1)
+
+    without_one = [gain(group.drop(index)) for index in group.index]
+    average, n = sum(without_one) / len(group), len(group)
+    return gain(group), 2 * math.sqrt((n - 1) / n * sum((x - average) ** 2 for x in without_one))
+
+
 def compare(a: list[int], b: list[int], what: str) -> str:
-    """One line on the gap between two conditions."""
+    """One line on the gap between suites without help (a) and with help (b)."""
     rng = random.Random(1)
     gaps = sorted(
         sum(rng.choices(b, k=len(b))) / len(b) - sum(rng.choices(a, k=len(a))) / len(a) for _ in range(10_000)
     )
     gap = sum(b) / len(b) - sum(a) / len(a)
-    return (f"- {what}: {sum(a) / len(a):.1f} without the plan, {sum(b) / len(b):.1f} with it. "
+    return (f"- {what}: {sum(a) / len(a):.1f} without, {sum(b) / len(b):.1f} with. "
             f"Difference {gap:+.1f} (95% interval {gaps[249]:+.1f} to {gaps[9_749]:+.1f}), "
             f"p = {chance_of_difference(a, b):.2g}.")
 
@@ -117,57 +148,87 @@ def repeatability(scores: pd.DataFrame, first: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
-def summary(scores: pd.DataFrame) -> str:
+def overview(scores: pd.DataFrame, groups: dict[str, pd.DataFrame]) -> list[str]:
+    """A table with one row per group of suites."""
     sizes = {"Known": 8, "Later": 9, "Random": 8}
-    lines = ["| Condition | Suites | Tests per suite | False alarms | "
+    lines = ["| Suites | Number | Tests per suite | False alarms | "
              + " | ".join(f"{g} bugs caught (of {n})" for g, n in sizes.items()) + " |",
              "| --- " * (4 + len(sizes)) + "|"]
-    for condition, group in scores.groupby("condition", sort=False):
-        cells = [f"`{condition}`", str(len(group)),
+    for name, group in groups.items():
+        cells = [name, str(len(group)),
                  f"{group['tests'].min()} to {group['tests'].max()}", str(group["false_alarms"].sum())]
-        for name in sizes:
-            low, high = interval(group[name].tolist())
-            cells.append(f"{group[name].mean():.1f} (95% interval {low:.1f} to {high:.1f})")
+        for kind in sizes:
+            low, high = interval(group[kind].tolist())
+            cells.append(f"{group[kind].mean():.1f} (95% interval {low:.1f} to {high:.1f})")
         lines.append("| " + " | ".join(cells) + " |")
+    return lines
 
-    without, with_plan = (scores[scores["condition"] == c] for c in COLOURS)
-    lines += ["", "p is the chance of a gap at least this large if the plan made no difference.", ""]
-    for name, what in (("Known", "Known bugs caught"), ("Later", "Later bugs caught"), ("Real", "Real bugs caught, known and later")):
-        lines.append(compare(without[name].tolist(), with_plan[name].tolist(), what))
-    lines.append(compare(without["tests"].tolist(), with_plan["tests"].tolist(), "Tests written"))
-    lines.append(compare(without["Findings"].tolist(), with_plan["Findings"].tolist(), "Faults in the app that the agent reported"))
+
+def summary(scores: pd.DataFrame) -> str:
+    alone, plan, checklist = (scores[scores["condition"] == c] for c in COLOURS)
+    second = alone[alone["suite"].isin(ROUND_TWO)]
+    first = alone[~alone["suite"].isin(ROUND_TWO)]
+    lines = overview(scores, {
+        "`unaided`, both rounds": alone, "`unaided`, first round": first, "`unaided`, second round": second,
+        "`with-plan`": plan, "`with-checklist`": checklist,
+    })
+
+    lines += ["", "p is the chance of a gap at least this large if the help made no difference.", ""]
+    measures = {"Known": "Known bugs caught", "Later": "Later bugs caught",
+                "Real": "Real bugs caught, known and later", "tests": "Tests written"}
+    for title, before, after in (
+        ("Test plan, against the ten suites without help from the same round", first, plan),
+        ("Risk checklist, against all 14 suites without help", alone, checklist),
+        ("Risk checklist, against the four suites without help from the same round", second, checklist),
+    ):
+        lines += [f"**{title}**", ""]
+        lines += [compare(before[name].tolist(), after[name].tolist(), what) for name, what in measures.items()]
+        lines.append("")
+
+    # The opening message differed between the rounds, so this is compared within each round.
+    lines += ["**Faults in the app that the agent reported**", ""]
+    lines.append(compare(first["Findings"].tolist(), plan["Findings"].tolist(), "Test plan"))
+    lines.append(compare(second["Findings"].tolist(), checklist["Findings"].tolist(), "Risk checklist"))
 
     # One agent saw part of the output of two earlier runs. Does its suite matter?
-    others = with_plan[with_plan["suite"] != "with-plan-05"]
+    others = plan[plan["suite"] != "with-plan-05"]
     lines += ["", f"Without with-plan-05, the average with the plan is {others['Known'].mean():.1f} known "
                   f"and {others['Later'].mean():.1f} later bugs."]
-    lines.append(f"Correlation between the number of tests and the real bugs caught: "
+    lines.append(f"Correlation between the number of tests and the real bugs caught, all {len(scores)} suites: "
                  f"{scores['tests'].corr(scores['Real']):+.2f}.")
 
-    lines += ["", "| Bug | Without the plan | With the plan |", "| --- | --- | --- |"]
+    # Not planned before the experiment, but worked out afterwards from the same scores.
+    lines += ["", "**Real bugs (of 17) that several suites catch together, on average over all possible teams**", "",
+              "| Suites | One | Two | Three | Gain from the second |", "| --- | --- | --- | --- | --- |"]
+    for name, group in zip(LABELS.values(), (alone, plan, checklist)):
+        gain, margin = gain_from_a_second(group)
+        lines.append(f"| {name} | " + " | ".join(f"{together(group, size):.1f}" for size in (1, 2, 3))
+                     + f" | {gain:+.1f}, give or take {margin:.1f} |")
+
+    lines += ["", "| Bug | " + " | ".join(LABELS.values()) + " |", "| --- | --- | --- | --- |"]
     for bug, name in NAMES.items():
-        lines.append(f"| {bug}: {name} | {without[bug].sum()} of {len(without)} | {with_plan[bug].sum()} of {len(with_plan)} |")
+        cells = [f"{group[bug].sum()} of {len(group)}" for group in (alone, plan, checklist)]
+        lines.append(f"| {bug}: {name} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 
 
 def chart_bugs(scores: pd.DataFrame, path: Path) -> None:
-    """How many suites caught each real bug, with and without the plan?"""
-    share = scores.groupby("condition")[list(NAMES)].mean() * 10
-    order = share.sum().sort_values(kind="stable").index
-    fig, ax = plt.subplots(figsize=(7.6, 6.4), dpi=200, facecolor="white")
-    for y, bug in enumerate(order):
-        a, b = share.loc["unaided", bug], share.loc["with-plan", bug]
-        if a != b:
-            ax.plot([a, b], [y, y], color="#c9c9c9", linewidth=3, zorder=2, solid_capstyle="round")
-        nudge = 0.21 if a == b else 0  # side by side instead of on top of each other
-        for value, condition, side in ((a, "unaided", 1), (b, "with-plan", -1)):
-            ax.scatter(value, y + side * nudge, s=62, color=COLOURS[condition], edgecolor="white", linewidth=1.2,
-                       zorder=3, label=LABELS[condition] if y == 0 else None)
+    """What share of the suites caught each real bug? Bugs that every suite caught are left out."""
+    share = scores.groupby("condition")[list(NAMES)].mean() * 100
+    order = [bug for bug in share.sum().sort_values(kind="stable").index if share[bug].min() < 100]
+    fig, ax = plt.subplots(figsize=(7.6, 0.62 * len(order) + 1.2), dpi=200, facecolor="white")
+    for y in range(len(order)):
+        if y % 2 == 0:
+            ax.axhspan(y - 0.5, y + 0.5, color="#f7f7f7", zorder=0)
+    for condition, shift in zip(COLOURS, (0.25, 0, -0.25)):
+        ax.scatter(share.loc[condition, order], [y + shift for y in range(len(order))], s=52,
+                   color=COLOURS[condition], marker=MARKERS[condition], edgecolor="white", linewidth=1,
+                   zorder=3, label=LABELS[condition], clip_on=False)
     ax.set_yticks(range(len(order)), [NAMES[b] for b in order])
-    ax.set_xlim(-0.4, 10.4)
-    ax.set_xticks([0, 2, 4, 6, 8, 10])
-    ax.set_ylim(-0.7, len(order) - 0.3)
-    ax.set_xlabel("Suites that caught the bug (of 10)", color=MUTED, fontsize=9.5)
+    ax.set_xlim(-3, 103)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    ax.set_ylim(-0.5, len(order) - 0.5)
+    ax.set_xlabel("Suites that caught the bug", color=MUTED, fontsize=9.5)
     ax.tick_params(axis="x", colors=MUTED, labelsize=9, length=0)
     ax.tick_params(axis="y", labelcolor=INK, labelsize=9, length=0)
     ax.grid(axis="x", color=LINE, linewidth=0.8)
@@ -175,7 +236,7 @@ def chart_bugs(scores: pd.DataFrame, path: Path) -> None:
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
     ax.legend(frameon=False, fontsize=9, labelcolor=INK,
-              loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncols=2, handletextpad=0.3, columnspacing=1.4)
+              loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncols=3, handletextpad=0.3, columnspacing=1.4)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -184,15 +245,10 @@ def chart_bugs(scores: pd.DataFrame, path: Path) -> None:
 def chart(scores: pd.DataFrame, path: Path) -> None:
     """Does a suite with more tests catch more real bugs?"""
     fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=200, facecolor="white")
-    for condition, group in scores.groupby("condition", sort=False):
-        shift = 0.14 if condition == "unaided" else -0.14  # so that equal suites do not hide each other
-        ax.scatter(group["tests"], group["Real"] + shift, s=95, color=COLOURS[condition],
-                   edgecolor="white", linewidth=1.5, zorder=3, label=LABELS[condition])
-    # Label only the largest and the smallest suite
-    for index, offset in ((scores["tests"].idxmax(), -24), (scores["tests"].idxmin(), -24)):
-        row = scores.loc[index]
-        ax.annotate(f"{row['tests']} tests, {row['Real']} bugs", (row["tests"], row["Real"]),
-                    xytext=(0, offset), textcoords="offset points", ha="center", fontsize=9, color=INK)
+    for condition, shift in zip(COLOURS, (0.2, 0, -0.2)):  # so that equal suites do not hide each other
+        group = scores[scores["condition"] == condition]
+        ax.scatter(group["tests"], group["Real"] + shift, s=78, color=COLOURS[condition],
+                   marker=MARKERS[condition], edgecolor="white", linewidth=1.3, zorder=3, label=LABELS[condition])
 
     ax.set_ylim(0, 17.9)
     ax.set_yticks([0, 5, 10, 15, 17])

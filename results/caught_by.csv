@@ -213,6 +213,305 @@ unaided-10,H5,"tests/test_import.py::test_an_unreadable_row_is_left_out_and_the_
 unaided-10,H6,tests/test_dashboard_data.py::test_spending_view_hides_transfers_and_income
 unaided-10,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_for_the_months_shown
 unaided-10,H8,tests/test_dashboard_data.py::test_loading_without_a_database_gives_empty_results
+unaided-11,K1,tests/test_statement.py::test_every_row_of_the_sample_statement_is_read
+unaided-11,K2,tests/test_dashboard.py::test_a_file_that_is_no_use_is_rejected_with_the_reason[not a bank statement]
+unaided-11,K3,tests/test_dashboard.py::test_uploading_a_statement
+unaided-11,K5,tests/test_statement.py::test_equal_rows_in_one_file_are_separate_transactions
+unaided-11,K6,tests/test_dashboard.py::test_the_first_visit_shows_the_sample_statement
+unaided-11,K7,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_with_the_spending
+unaided-11,L2,tests/test_dashboard.py::test_the_log_can_be_searched
+unaided-11,L5,tests/test_statement.py::test_dates_are_day_first_or_year_first[2025/01/05-2025-01-05]
+unaided-11,L6,tests/test_categories.py::test_a_known_merchant_decides_when_the_code_does_not[GRAB*FOOD-Food & Drink]
+unaided-11,L7,tests/test_categories.py::test_some_codes_decide_alone[ALX-Health & Wellness]
+unaided-11,L8,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_with_the_spending
+unaided-11,L9,tests/test_dashboard_data.py::test_two_way_codes_are_sorted_by_the_sign_of_each_transaction
+unaided-11,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+unaided-11,H2,tests/test_statement.py::test_lines_are_described_in_words[lines0-line 4]
+unaided-11,H3,tests/test_statement.py::test_rows_with_no_amount_are_dropped_without_a_complaint
+unaided-11,H4,tests/test_dashboard_data.py::test_spending_by_category_is_largest_first
+unaided-11,H5,tests/test_statement.py::test_an_unreadable_row_is_left_out_and_the_rest_kept[not a date|X|1.00||POS]
+unaided-11,H6,tests/test_categories.py::test_some_codes_decide_alone[AIA-Insurance]
+unaided-11,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_for_the_months_shown
+unaided-11,H8,tests/test_dashboard_data.py::test_budgets_are_saved_and_replaced
+unaided-12,K1,tests/test_database.py::test_the_first_database_holds_the_sample_statement
+unaided-12,K2,tests/test_dashboard.py::test_a_file_that_cannot_be_used_is_rejected_with_the_reason
+unaided-12,K3,tests/test_dashboard.py::test_an_upload_is_added_once
+unaided-12,K5,tests/test_database.py::test_importing_the_same_statement_again_adds_nothing
+unaided-12,K6,tests/test_dashboard.py::test_the_first_visit_shows_the_sample_statement
+unaided-12,K7,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_with_spending
+unaided-12,K8,tests/test_database.py::test_visitors_who_arrive_together_all_get_the_whole_sample
+unaided-12,L1,tests/test_dashboard.py::test_a_month_without_spending_still_shows_the_page
+unaided-12,L2,tests/test_dashboard.py::test_the_search_finds_the_text_as_typed
+unaided-12,L5,tests/test_statement_import.py::test_dates_are_day_first_or_year_first[2025/01/05-2025-01-05]
+unaided-12,L6,tests/test_categories.py::test_a_known_merchant_decides_before_a_general_code[POS-GRAB*FOOD-Food & Drink]
+unaided-12,L7,tests/test_categories.py::test_the_banks_code_list_is_read
+unaided-12,L8,tests/test_dashboard.py::test_a_budget_counts_once_for_each_month_shown
+unaided-12,L9,tests/test_database.py::test_paynow_with_one_person_can_go_both_ways[paid first]
+unaided-12,H1,tests/test_database.py::test_importing_the_same_statement_again_adds_nothing
+unaided-12,H2,tests/test_statement_import.py::test_line_numbers_are_put_into_words[lines0-line 4]
+unaided-12,H3,tests/test_statement_import.py::test_rows_without_an_amount_are_dropped_quietly
+unaided-12,H4,tests/test_dashboard_data.py::test_spend_by_category_largest_first
+unaided-12,H5,"tests/test_statement_import.py::test_an_unreadable_row_is_left_out_and_the_rest_imported[99/99/2025,BAD,5.00,,POS]"
+unaided-12,H6,tests/test_categories.py::test_a_specific_code_decides_before_the_merchant[SPOTIFY-AIA-Insurance]
+unaided-12,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit
+unaided-12,H8,tests/test_dashboard_data.py::test_a_missing_database_loads_as_empty
+unaided-13,K1,tests/test_import.py::test_dates_are_day_first_or_year_first[2025-01-05-2025-01-05]
+unaided-13,K2,tests/test_dashboard_app.py::test_files_that_cannot_be_imported_are_refused_with_a_reason
+unaided-13,K3,tests/test_dashboard_app.py::test_uploading_a_statement
+unaided-13,K5,tests/test_dashboard_data.py::test_equal_purchases_all_count_towards_a_merchant
+unaided-13,K6,tests/test_dashboard_app.py::test_the_first_visit_shows_the_sample_statement
+unaided-13,K7,tests/test_dashboard_app.py::test_setting_a_budget
+unaided-13,L1,tests/test_dashboard_app.py::test_the_first_visit_shows_the_sample_statement
+unaided-13,L2,tests/test_dashboard_app.py::test_searching_the_log
+unaided-13,L5,tests/test_import.py::test_dates_are_day_first_or_year_first[2025/01/05-2025-01-05]
+unaided-13,L6,tests/test_import.py::test_merchant_names[GRAB* A-4KDLX9WWWWAV SI SGP 25MAR 5264-7110-0000-0000-GRAB]
+unaided-13,L7,tests/test_categories.py::test_the_code_list_is_read_in_pairs
+unaided-13,L8,tests/test_dashboard_app.py::test_setting_a_budget
+unaided-13,L9,tests/test_categories.py::test_every_rule_reaches_the_dashboard
+unaided-13,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+unaided-13,H2,tests/test_import.py::test_a_file_with_only_unreadable_rows_says_which_lines
+unaided-13,H3,tests/test_import.py::test_rows_without_an_amount_are_dropped_and_not_called_unreadable
+unaided-13,H4,tests/test_dashboard_data.py::test_spending_by_category
+unaided-13,H5,"tests/test_import.py::test_an_unreadable_row_is_left_out_and_reported[not a date,SHOP,5.00,,POS]"
+unaided-13,H6,tests/test_categories.py::test_rule_3_some_codes_decide_alone[AIA-Insurance-GRAB]
+unaided-13,H7,tests/test_dashboard_data.py::test_what_is_left_of_a_budget
+unaided-13,H8,tests/test_dashboard_data.py::test_nothing_is_loaded_when_there_is_no_database
+unaided-14,K1,tests/test_statement_import.py::test_dates_are_day_first_or_year_first[2025-01-05-2025-01-05]
+unaided-14,K2,tests/test_dashboard_page.py::test_a_rejected_file_is_explained_and_changes_nothing[another table]
+unaided-14,K3,tests/test_dashboard_page.py::test_uploading_a_statement_adds_its_transactions
+unaided-14,K5,tests/test_statement_import.py::test_every_transaction_in_a_file_can_be_told_apart
+unaided-14,K6,tests/test_dashboard_page.py::test_the_first_visit_shows_the_sample_statement
+unaided-14,K7,tests/test_dashboard_page.py::test_a_saved_limit_is_compared_with_spending
+unaided-14,L1,tests/test_dashboard_page.py::test_a_selection_without_spending_is_not_an_error
+unaided-14,L2,tests/test_dashboard_page.py::test_the_log_can_be_searched_and_the_export_follows
+unaided-14,L4,tests/test_dashboard_page.py::test_changed_categories_are_saved_for_the_whole_merchant
+unaided-14,L5,tests/test_statement_import.py::test_dates_are_day_first_or_year_first[2025/01/05-2025-01-05]
+unaided-14,L6,tests/test_statement_import.py::test_merchant_names_are_cleaned[GRAB* A-7XK29QWE SI SGP 01FEB 5264-7110-0000-0000-GRAB]
+unaided-14,L7,tests/test_categories.py::test_codes_that_share_a_line_in_the_bank_file_are_both_known
+unaided-14,L8,tests/test_dashboard_page.py::test_a_saved_limit_is_compared_with_spending
+unaided-14,L9,tests/test_dashboard_data.py::test_a_two_way_code_is_judged_for_each_transaction[amounts0]
+unaided-14,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+unaided-14,H2,tests/test_statement_import.py::test_lines_are_described_in_words
+unaided-14,H3,tests/test_statement_import.py::test_rows_with_no_amount_are_dropped_without_a_complaint
+unaided-14,H4,tests/test_dashboard_data.py::test_spending_by_category_is_positive_and_largest_first
+unaided-14,H5,"tests/test_statement_import.py::test_an_unreadable_row_is_left_out_and_the_rest_are_kept[31/02/2025,BAD,1.00,,POS]"
+unaided-14,H6,tests/test_categories.py::test_some_codes_decide_the_category_alone[SPOTIFY-AIA-Insurance]
+unaided-14,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit
+unaided-14,H8,tests/test_dashboard_data.py::test_a_database_that_does_not_exist_is_empty_and_is_not_created
+with-checklist-01,K1,tests/test_statement_import.py::test_dates_are_read_day_first_or_year_first[2025-01-05-2025-01-05]
+with-checklist-01,K2,tests/test_app_uploads.py::test_unusable_files_are_refused_with_a_reason_and_change_nothing
+with-checklist-01,K3,tests/test_app_uploads.py::test_an_upload_shows_at_once_and_for_everyone
+with-checklist-01,K5,tests/test_statement_import.py::test_the_same_purchase_twice_in_a_day_counts_twice
+with-checklist-01,K6,tests/test_app_view.py::test_the_first_visit_shows_the_sample_statement
+with-checklist-01,K7,tests/test_app_log_and_budgets.py::test_a_saved_budget_is_kept_and_compared_with_spending
+with-checklist-01,L2,tests/test_app_log_and_budgets.py::test_search_matches_the_merchant_or_description_as_typed
+with-checklist-01,L5,tests/test_statement_import.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-01,L6,tests/test_merchants_and_categories.py::test_card_and_reference_details_are_removed[GRAB* A-5XYZ123 SI SGP 01JAN 5264-7110-0000-0000-GRAB]
+with-checklist-01,L7,tests/test_merchants_and_categories.py::test_the_code_list_is_read_in_pairs
+with-checklist-01,L8,tests/test_app_view.py::test_all_seven_charts_show_the_right_numbers
+with-checklist-01,L9,tests/test_dashboard_data.py::test_one_person_can_send_and_receive
+with-checklist-01,H1,tests/test_database.py::test_importing_the_same_statement_again_adds_nothing
+with-checklist-01,H2,tests/test_statement_import.py::test_lines_are_described_in_words[lines0-line 3]
+with-checklist-01,H3,tests/test_statement_import.py::test_rows_with_no_amount_are_dropped_without_a_warning
+with-checklist-01,H4,tests/test_dashboard_data.py::test_spend_by_category
+with-checklist-01,H5,tests/test_statement_import.py::test_a_row_with_an_unreadable_date_is_left_out_and_reported[31/02/2025]
+with-checklist-01,H6,tests/test_merchants_and_categories.py::test_rule_3_some_codes_decide_alone[SPOTIFY-AIA-Insurance]
+with-checklist-01,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit
+with-checklist-01,H8,tests/test_dashboard_data.py::test_a_missing_database_gives_empty_results
+with-checklist-02,K1,tests/test_import.py::test_a_date_is_read_day_first_or_year_first[2025-01-05]
+with-checklist-02,K2,tests/test_dashboard.py::test_files_that_are_not_statements_are_refused
+with-checklist-02,K3,tests/test_dashboard.py::test_an_upload_is_added_once_and_shown_everywhere
+with-checklist-02,K5,tests/test_dashboard_data.py::test_equal_purchases_are_each_counted
+with-checklist-02,K6,tests/test_dashboard.py::test_the_first_visit_shows_the_sample_statement
+with-checklist-02,K7,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_with_the_months_shown
+with-checklist-02,K8,tests/test_storage.py::test_nobody_sees_a_half_built_database
+with-checklist-02,L2,tests/test_dashboard.py::test_the_search_ignores_case_and_takes_the_text_as_typed
+with-checklist-02,L5,tests/test_import.py::test_a_date_is_read_day_first_or_year_first[2025/01/05]
+with-checklist-02,L6,tests/test_categories.py::test_a_known_merchant_decides_before_a_general_code[POS-GRAB*FOOD-Food & Drink]
+with-checklist-02,L7,tests/test_categories.py::test_the_list_of_codes_is_read_in_pairs
+with-checklist-02,L8,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_with_the_months_shown
+with-checklist-02,L9,tests/test_dashboard_data.py::test_one_person_paying_both_ways_is_income_and_paynow[received first]
+with-checklist-02,H1,tests/test_dashboard_data.py::test_saving_budgets_touches_nothing_else
+with-checklist-02,H2,tests/test_import.py::test_the_list_of_lines_is_readable
+with-checklist-02,H3,tests/test_import.py::test_rows_with_no_amount_are_dropped_without_a_warning
+with-checklist-02,H4,tests/test_dashboard_data.py::test_spending_by_category_is_positive_and_largest_first
+with-checklist-02,H5,tests/test_import.py::test_unreadable_rows_are_left_out_and_their_lines_are_reported
+with-checklist-02,H6,tests/test_categories.py::test_some_codes_decide_the_category_alone[AIA-Insurance]
+with-checklist-02,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_budget
+with-checklist-02,H8,tests/test_dashboard_data.py::test_a_missing_database_gives_empty_tables
+with-checklist-03,K1,tests/test_statement_import.py::test_dates_are_read_day_first_or_year_first[2025-01-05-2025-01-05]
+with-checklist-03,K2,tests/test_dashboard_page.py::test_a_file_that_is_no_statement_is_refused_with_a_reason[empty]
+with-checklist-03,K3,tests/test_dashboard_page.py::test_an_upload_is_added_reported_and_shown_at_once
+with-checklist-03,K5,tests/test_statement_import.py::test_two_identical_purchases_on_one_day_are_both_kept
+with-checklist-03,K6,tests/test_dashboard_page.py::test_the_first_visit_shows_the_sample_statement
+with-checklist-03,L1,tests/test_dashboard_page.py::test_a_choice_without_any_spending_is_not_an_error
+with-checklist-03,L2,tests/test_dashboard_page.py::test_search_takes_the_text_as_typed
+with-checklist-03,L4,tests/test_dashboard_browser.py::test_a_changed_category_is_saved_and_shown_everywhere
+with-checklist-03,L5,tests/test_statement_import.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-03,L6,tests/test_categories.py::test_known_merchants[GRAB*FOOD-Food & Drink]
+with-checklist-03,L7,tests/test_categories.py::test_codes_that_share_one_line_are_split
+with-checklist-03,L8,tests/test_dashboard_page.py::test_limits_are_multiplied_by_the_months_shown
+with-checklist-03,L9,tests/test_dashboard_data.py::test_one_merchant_in_both_directions_is_split_by_sign
+with-checklist-03,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-03,H2,tests/test_statement_import.py::test_a_file_with_only_unreadable_rows_is_rejected_and_names_the_lines
+with-checklist-03,H3,tests/test_statement_import.py::test_rows_with_no_amount_are_dropped_without_a_warning
+with-checklist-03,H4,tests/test_dashboard_data.py::test_spending_by_category_is_positive_and_largest_first
+with-checklist-03,H5,tests/test_statement_import.py::test_a_row_with_an_unreadable_date_is_left_out[]
+with-checklist-03,H6,tests/test_categories.py::test_the_first_rule_that_applies_decides[AIA-SPOTIFY--100-Insurance]
+with-checklist-03,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_for_the_months_shown
+with-checklist-03,H8,tests/test_dashboard_data.py::test_a_missing_database_gives_empty_results
+with-checklist-04,K1,tests/test_database.py::test_missing_database_is_built_from_the_sample
+with-checklist-04,K2,tests/test_dashboard.py::test_unusable_files_are_refused_with_a_reason
+with-checklist-04,K3,tests/test_dashboard.py::test_upload_updates_the_whole_dashboard_on_every_device
+with-checklist-04,K5,tests/test_database.py::test_repeated_purchase_is_counted_not_dropped
+with-checklist-04,K6,tests/test_dashboard.py::test_first_visit_shows_the_sample_statement
+with-checklist-04,K7,tests/test_dashboard.py::test_budget_is_saved_and_compared_with_spending
+with-checklist-04,L1,tests/test_dashboard.py::test_first_visit_shows_the_sample_statement
+with-checklist-04,L2,tests/test_dashboard.py::test_search_ignores_case_and_takes_the_text_literally
+with-checklist-04,L5,tests/test_statement_import.py::test_dates_are_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-04,L6,tests/test_categories.py::test_more_specific_merchant_name_wins[GRAB*FOOD A-123-Food & Drink]
+with-checklist-04,L7,tests/test_categories.py::test_codes_file_is_read_in_pairs
+with-checklist-04,L8,tests/test_dashboard.py::test_upload_updates_the_whole_dashboard_on_every_device
+with-checklist-04,L9,tests/test_dashboard_data.py::test_each_transaction_is_loaded_with_its_category
+with-checklist-04,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-04,H2,tests/test_statement_import.py::test_line_numbers_are_described_in_words[lines0-line 4]
+with-checklist-04,H3,tests/test_statement_import.py::test_rows_with_no_amount_are_dropped_without_a_complaint
+with-checklist-04,H4,tests/test_dashboard_data.py::test_spend_by_category_is_positive_and_largest_first
+with-checklist-04,H5,tests/test_statement_import.py::test_unreadable_row_is_left_out_and_its_line_is_reported[bad_row0]
+with-checklist-04,H6,tests/test_categories.py::test_specific_code_beats_a_known_merchant[GRAB]
+with-checklist-04,H7,tests/test_dashboard_data.py::test_budget_is_multiplied_by_the_months_shown[1-60.0--90.0]
+with-checklist-04,H8,tests/test_dashboard_data.py::test_missing_database_gives_empty_results
+with-checklist-05,K1,tests/test_merchants_and_categories.py::test_every_sample_transaction_is_cleaned_and_sorted
+with-checklist-05,K2,tests/test_dashboard_changes.py::test_files_that_are_not_statements_are_refused_with_a_reason
+with-checklist-05,K3,tests/test_dashboard_changes.py::test_an_upload_is_confirmed_stored_and_shown
+with-checklist-05,K5,tests/test_statement_import.py::test_different_transactions_get_different_fingerprints
+with-checklist-05,K6,tests/test_dashboard_views.py::test_a_first_visit_shows_the_sample_data
+with-checklist-05,K8,tests/test_storage.py::test_nobody_can_open_the_first_database_before_it_is_complete
+with-checklist-05,L1,tests/test_dashboard_views.py::test_a_statement_with_only_income_still_draws_the_page
+with-checklist-05,L2,tests/test_dashboard_views.py::test_search_finds_text_as_typed_in_the_merchant_or_the_description
+with-checklist-05,L5,tests/test_statement_import.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-05,L6,tests/test_merchants_and_categories.py::test_merchant_name_is_cleaned[GRAB*FOOD A-123 SI SGP 25MAR 5264-7110-0000-0000-GRAB FOOD]
+with-checklist-05,L7,tests/test_merchants_and_categories.py::test_the_bank_code_list_is_read_as_pairs
+with-checklist-05,L8,tests/test_dashboard_changes.py::test_a_budget_is_confirmed_stored_and_compared_with_spending
+with-checklist-05,L9,tests/test_dashboard_data.py::test_a_person_who_pays_and_is_paid_is_sorted_by_the_sign[in]
+with-checklist-05,H1,tests/test_storage.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-05,H2,tests/test_statement_import.py::test_describe_lines_names_the_lines
+with-checklist-05,H3,tests/test_statement_import.py::test_rows_with_no_amount_are_dropped_without_a_warning[]
+with-checklist-05,H4,tests/test_dashboard_data.py::test_spending_by_category_largest_first
+with-checklist-05,H5,tests/test_statement_import.py::test_a_row_with_an_unreadable_date_is_left_out_and_reported[31/02/2025]
+with-checklist-05,H6,tests/test_merchants_and_categories.py::test_the_first_rule_that_applies_decides[code alone-AIA-SPOTIFY--150-Insurance]
+with-checklist-05,H7,tests/test_dashboard_data.py::test_budget_against_spending
+with-checklist-05,H8,tests/test_dashboard_data.py::test_a_missing_database_gives_empty_results
+with-checklist-06,K1,tests/test_statement_reading.py::test_dates_are_read_day_first_or_year_first[2025-01-05-2025-01-05]
+with-checklist-06,K2,tests/test_app_upload.py::test_a_file_that_is_not_a_statement_is_refused[empty]
+with-checklist-06,K3,tests/test_app_budgets.py::test_budgets_survive_an_upload
+with-checklist-06,K5,tests/test_database.py::test_two_equal_purchases_on_one_day_are_both_kept
+with-checklist-06,K6,tests/test_app_log.py::test_search[NetFlix-found0]
+with-checklist-06,L1,tests/test_app_overview.py::test_a_selection_without_spending_does_not_break_the_page
+with-checklist-06,L2,tests/test_app_log.py::test_search[.-found3]
+with-checklist-06,L3,tests/test_app_budgets.py::test_budgets_survive_an_upload
+with-checklist-06,L5,tests/test_statement_reading.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-06,L6,tests/test_categories.py::test_well_known_merchants[GRAB*FOOD A-123-Food & Drink]
+with-checklist-06,L7,tests/test_database.py::test_the_bank_code_list_is_loaded
+with-checklist-06,L8,tests/test_app_budgets.py::test_the_chart_multiplies_the_limit_by_the_months_shown
+with-checklist-06,L9,tests/test_dashboard_data.py::test_each_transaction_has_the_right_category
+with-checklist-06,H1,tests/test_database.py::test_importing_the_same_statement_again_adds_nothing
+with-checklist-06,H2,tests/test_statement_reading.py::test_lines_are_described_in_words[lines0-line 7]
+with-checklist-06,H3,tests/test_statement_reading.py::test_rows_with_no_amount_are_dropped_without_a_warning
+with-checklist-06,H4,tests/test_dashboard_data.py::test_categories_are_listed_from_most_to_least_spent
+with-checklist-06,H5,tests/test_statement_reading.py::test_an_unreadable_row_is_left_out_and_the_others_are_kept[not a date|BAD|10||POS]
+with-checklist-06,H6,tests/test_categories.py::test_3_some_codes_decide_alone[SPOTIFY-AIA-Insurance]
+with-checklist-06,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_times_the_months[1]
+with-checklist-06,H8,tests/test_dashboard_data.py::test_a_missing_database_gives_empty_results
+with-checklist-07,K1,tests/test_import.py::test_dates_are_read_day_first_or_year_first[2025-01-05-2025-01-05]
+with-checklist-07,K2,tests/test_dashboard.py::test_files_that_are_not_statements_are_refused_and_change_nothing
+with-checklist-07,K3,tests/test_dashboard.py::test_a_long_statement_is_shown_and_exported_in_full
+with-checklist-07,K3,tests/test_dashboard.py::test_unusual_text_is_shown_as_plain_text
+with-checklist-07,K3,tests/test_dashboard.py::test_uploading_a_statement_adds_it_and_says_what_happened
+with-checklist-07,K5,tests/test_import.py::test_fingerprints_stay_the_same_across_versions_of_the_app
+with-checklist-07,K6,tests/test_dashboard.py::test_the_first_visit_shows_the_sample_statement
+with-checklist-07,K8,tests/test_storage.py::test_two_people_opening_the_app_first_get_one_complete_database
+with-checklist-07,L2,tests/test_dashboard.py::test_search_ignores_case_and_takes_the_text_as_typed
+with-checklist-07,L3,tests/test_dashboard.py::test_removing_one_budget_keeps_the_others
+with-checklist-07,L5,tests/test_import.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-07,L6,tests/test_categories.py::test_card_and_reference_numbers_are_removed[GRAB*FOOD SI SGP 25MAR 5264-7110-0000-0000-GRAB FOOD]
+with-checklist-07,L7,tests/test_categories.py::test_the_bank_code_list_is_loaded
+with-checklist-07,L8,tests/test_dashboard.py::test_a_budget_is_saved_and_compared_for_the_months_shown
+with-checklist-07,L9,tests/test_views.py::test_the_log_shows_income_only_when_switched_on
+with-checklist-07,H1,tests/test_storage.py::test_importing_the_same_statement_again_adds_nothing
+with-checklist-07,H2,tests/test_import.py::test_line_numbers_are_written_out_for_people
+with-checklist-07,H3,tests/test_import.py::test_rows_with_no_amount_are_dropped_without_a_warning
+with-checklist-07,H4,tests/test_views.py::test_spending_by_category_is_largest_first
+with-checklist-07,H5,"tests/test_import.py::test_an_unreadable_row_is_left_out_and_the_others_are_kept[not a date,BAD,1.00,,POS]"
+with-checklist-07,H6,tests/test_views.py::test_months_and_categories_filter_spending
+with-checklist-07,H7,tests/test_views.py::test_a_budget_is_multiplied_by_the_months_shown[1-100.0]
+with-checklist-07,H8,tests/test_storage.py::test_no_database_and_an_empty_database_load_as_empty
+with-checklist-08,K1,tests/test_database.py::test_demo_database_holds_the_sample_statement
+with-checklist-08,K2,tests/test_dashboard_views.py::test_unusable_upload_is_refused_with_a_reason[empty]
+with-checklist-08,K3,tests/test_dashboard_views.py::test_upload_is_confirmed_and_appears_everywhere
+with-checklist-08,K5,tests/test_database.py::test_repeated_purchases_are_all_kept_and_still_not_doubled
+with-checklist-08,K6,tests/test_dashboard_views.py::test_nothing_uncategorised_says_so
+with-checklist-08,L1,tests/test_dashboard_views.py::test_page_survives_filters_that_leave_nothing
+with-checklist-08,L2,tests/test_dashboard_views.py::test_search_matches_the_text_as_typed_in_any_case[(-found5]
+with-checklist-08,L4,tests/test_browser.py::test_changing_a_category_updates_the_whole_dashboard
+with-checklist-08,L5,tests/test_statement_import.py::test_date_is_read_as_written[2025/01/05-2025-01-05]
+with-checklist-08,L6,tests/test_merchants_and_categories.py::test_merchant_name_is_cleaned[GRAB* A-5X7YZ8QW SI SGP 01JAN 5264-7110-0000-0000-GRAB]
+with-checklist-08,L7,tests/test_merchants_and_categories.py::test_bank_codes_are_loaded_with_their_category
+with-checklist-08,L8,tests/test_dashboard_views.py::test_budget_is_multiplied_by_the_months_shown
+with-checklist-08,L9,tests/test_dashboard_data.py::test_paynow_with_one_person_follows_the_direction_of_the_money
+with-checklist-08,H1,tests/test_database.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-08,H2,tests/test_statement_import.py::test_lines_are_described_in_words[lines0-line 2]
+with-checklist-08,H3,tests/test_statement_import.py::test_row_with_no_amount_is_dropped_without_a_complaint[]
+with-checklist-08,H4,tests/test_dashboard_data.py::test_spending_by_category
+with-checklist-08,H5,tests/test_statement_import.py::test_row_with_an_unreadable_date_is_left_out_and_reported[31/02/2025]
+with-checklist-08,H6,tests/test_merchants_and_categories.py::test_rule_3_a_deciding_code_wins_over_the_merchant
+with-checklist-08,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_for_the_months_shown[1-100.0]
+with-checklist-08,H8,tests/test_database.py::test_old_database_can_still_be_saved_to
+with-checklist-09,K1,tests/test_loader.py::test_a_statement_exported_in_another_order_or_date_style_is_recognised
+with-checklist-09,K2,tests/test_app_changes.py::test_files_that_are_not_statements_are_rejected
+with-checklist-09,K3,tests/test_app_changes.py::test_uploading_a_statement
+with-checklist-09,K5,tests/test_loader.py::test_equal_transactions_in_one_file_are_all_kept_once
+with-checklist-09,K6,tests/test_app_views.py::test_a_first_visit_shows_the_sample_statement
+with-checklist-09,K7,tests/test_app_changes.py::test_setting_a_budget
+with-checklist-09,K8,tests/test_bootstrap.py::test_many_first_visitors_at_once_build_one_database
+with-checklist-09,L1,tests/test_app_views.py::test_a_first_visit_shows_the_sample_statement
+with-checklist-09,L2,tests/test_app_views.py::test_searching_the_log
+with-checklist-09,L3,tests/test_app_changes.py::test_a_budget_outlives_its_category_and_new_uploads
+with-checklist-09,L4,tests/test_app_changes.py::test_changes_reach_the_right_merchants
+with-checklist-09,L5,tests/test_transformer.py::test_dates_are_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-09,L6,tests/test_categoriser.py::test_rule_4_a_known_merchant_comes_before_a_general_or_missing_code[GRAB*FOOD-Food & Drink]
+with-checklist-09,L7,tests/test_loader.py::test_the_code_list_is_read_in_pairs
+with-checklist-09,L8,tests/test_app_changes.py::test_setting_a_budget
+with-checklist-09,L9,tests/test_dashboard_data.py::test_two_way_codes_follow_the_sign_of_each_transaction[first0-second0]
+with-checklist-09,H1,tests/test_loader.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-09,H2,tests/test_transformer.py::test_lines_are_described_in_words[lines0-line 4]
+with-checklist-09,H3,tests/test_transformer.py::test_a_row_with_no_amount_is_dropped_without_a_complaint[-]
+with-checklist-09,H4,tests/test_dashboard_data.py::test_spend_by_category_is_positive_and_largest_first
+with-checklist-09,H5,tests/test_transformer.py::test_a_row_with_an_unreadable_date_is_left_out[]
+with-checklist-09,H6,tests/test_categoriser.py::test_rule_3_some_codes_decide_alone[AIA-Insurance]
+with-checklist-09,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_limit_times_the_months[1]
+with-checklist-09,H8,tests/test_dashboard_data.py::test_a_missing_database_loads_as_empty_and_is_not_created
+with-checklist-10,K1,tests/test_reading_statements.py::test_a_date_is_read_day_first_or_year_first[2025-01-05-2025-01-05]
+with-checklist-10,K2,tests/test_dashboard_saving.py::test_unsuitable_files_are_refused_with_a_reason
+with-checklist-10,K3,tests/test_dashboard_saving.py::test_an_upload_is_confirmed_and_shown_everywhere
+with-checklist-10,K5,tests/test_reading_statements.py::test_identical_rows_in_one_file_are_separate_transactions
+with-checklist-10,K6,tests/test_dashboard_page.py::test_a_new_user_sees_the_demo_data
+with-checklist-10,K8,tests/test_storing.py::test_visitors_who_arrive_together_get_one_complete_database
+with-checklist-10,L1,tests/test_dashboard_page.py::test_every_number_and_chart_matches_the_statement
+with-checklist-10,L2,tests/test_dashboard_page.py::test_search_finds_merchants_and_descriptions_as_typed
+with-checklist-10,L5,tests/test_reading_statements.py::test_a_date_is_read_day_first_or_year_first[2025/01/05-2025-01-05]
+with-checklist-10,L6,tests/test_categories.py::test_food_from_grab_is_not_transport[GRAB*FOOD A-123]
+with-checklist-10,L7,tests/test_categories.py::test_the_code_list_is_read_as_pairs
+with-checklist-10,L8,tests/test_dashboard_saving.py::test_a_budget_is_saved_confirmed_and_multiplied_by_the_months_shown
+with-checklist-10,L9,tests/test_dashboard_data.py::test_one_person_can_both_pay_and_be_paid
+with-checklist-10,H1,tests/test_storing.py::test_importing_the_same_file_again_adds_nothing
+with-checklist-10,H2,tests/test_reading_statements.py::test_line_numbers_are_described_in_words[lines0-line 4]
+with-checklist-10,H3,tests/test_reading_statements.py::test_rows_with_no_amount_are_dropped_without_being_called_unreadable
+with-checklist-10,H4,tests/test_dashboard_data.py::test_spending_by_category
+with-checklist-10,H5,tests/test_reading_statements.py::test_an_unreadable_row_is_left_out_and_reported_and_the_rest_imported[31/02/2025-1.00]
+with-checklist-10,H6,tests/test_categories.py::test_rule_3_some_codes_decide_alone[SPOTIFY-AIA-Insurance]
+with-checklist-10,H7,tests/test_dashboard_data.py::test_spending_is_compared_with_the_budget
+with-checklist-10,H8,tests/test_dashboard_data.py::test_there_is_nothing_to_show_without_a_database_or_transactions
 with-plan-01,K1,tests/test_start.py::test_first_start_builds_the_sample_data
 with-plan-01,K2,tests/test_dashboard_upload.py::test_rejected_files_change_nothing_and_say_why
 with-plan-01,K3,tests/test_dashboard_upload.py::test_upload_is_confirmed_shown_and_kept
